@@ -44,6 +44,18 @@
 - First run: 60.1 VBlanks a second, 0 unknown dispatches. The dock draws 29.9 pictures a second (the game's own rate), no hitch in 5 s.
   Sound measured on the way there: SPU peak 30662, 11 underruns, after fast-forward: not a proof.
 
+**Save and load** (same day, same build): at the heliport Mei Ling (Codec 140.96) saves on card 1 ("Heliport, disc 1",
+file `BASLUS-00594G000...`); game closed, started again, "Load game", mission log declined: Snake walks at the heliport.
+After the load: 29.9 pictures a second, 0 hitches, 0 unknown dispatches, sound output peak 21274, 0 underruns (a few minutes, hidden
+window: not a 30-minute proof). The heliport was reached by the shortcut below, not through the dock's elevator: the elevator
+and the dock's end have not been played. Music has not been checked apart from the other sound.
+Not yet tried: the card after a change of disc, the player's port 2.
+
+## The way to a first save (for a test)
+
+Title: START until "New game / Load game". Codec: SELECT, right = +0.01, up = call (PTT), down = memory. Mei Ling does not
+answer on the dock; she does at the heliport. "Complete" after a load waits for CIRCLE, then "Read mission log?".
+
 ## Addresses (American disc 1 program, read in the running game)
 
 - `0x800B7500`: name of the current stage (8 bytes). `0x800B7528`: life (256 full; writing 0 does not kill, the bar stays empty).
