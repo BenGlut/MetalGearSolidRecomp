@@ -7,7 +7,7 @@ import os, struct, sys, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dbg import call, frames, picture
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-OUT = f'{W}/logs/shots'; os.makedirs(OUT, exist_ok=True)
+OUT = f'{W}/logs/shots' + ('' if os.environ.get('PORT', '4475') == '4475' else os.environ['PORT']); os.makedirs(OUT, exist_ok=True)
 BIT = dict(SELECT=0, START=3, UP=4, RIGHT=5, DOWN=6, LEFT=7, L2=8, R2=9, L1=10, R1=11, TRIANGLE=12, CIRCLE=13, CROSS=14, SQUARE=15)
 NONE = 0xFFFF; T0 = time.time(); _n = 0
 

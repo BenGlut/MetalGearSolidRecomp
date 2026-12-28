@@ -19,7 +19,7 @@ def new_game():
         do('turbo:1 wait:900 turbo:0 wait:60')
     fail(f'no control of Snake, stage {stage()!r}')
 new_game()
-pid = subprocess.run(['lsof', '-nP', '-iTCP:4475', '-sTCP:LISTEN', '-t'], capture_output=True, text=True).stdout.split()[0]
+pid = subprocess.run(['lsof', '-nP', f'-iTCP:{os.environ.get("PORT") or 4475}', '-sTCP:LISTEN', '-t'], capture_output=True, text=True).stdout.split()[0]
 start = time.time(); minute = 0; f0, t0 = frame(), time.time(); g0 = gaps(); still, before, under, gaps_at, stages, deaths = 0, None, g0[0], [], set(), 0
 open(f'{W}/logs/soak.jsonl', 'w').close()
 while time.time() - start < MINUTES * 60:

@@ -61,10 +61,10 @@
 
 | | | |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/title.jpg" alt="The title menu"> | <img src="docs/screenshots/dock.jpg" alt="Snake on the dock"> | <img src="docs/screenshots/codec.jpg" alt="A Codec call with Colonel Campbell"> |
-| <img src="docs/screenshots/sneak.jpg" alt="Snake near a guard on the dock"> | <img src="docs/screenshots/heliport.jpg" alt="Snake at the heliport, in the snow"> | <img src="docs/screenshots/save.jpg" alt="Saving with Mei Ling on the Codec"> |
+| <img src="docs/screenshots/title.jpg" alt="Choosing the level of difficulty"> | <img src="docs/screenshots/dock.jpg" alt="Snake on the dock"> | <img src="docs/screenshots/codec.jpg" alt="A Codec call with Mei Ling"> |
+| <img src="docs/screenshots/sneak.jpg" alt="A guard at the heliport, his field of vision on the radar"> | <img src="docs/screenshots/heliport.jpg" alt="Snake at the heliport, after loading the save"> | <img src="docs/screenshots/save.jpg" alt="Mei Ling asks whether to save"> |
 
-<p align="center"><sub>Pictures from this port, at internal resolution 4x.</sub></p>
+<p align="center"><sub>Pictures from this port.</sub></p>
 
 ## What works
 
