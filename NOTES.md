@@ -51,15 +51,26 @@ window: not a 30-minute proof). The heliport was reached by the shortcut below, 
 and the dock's end have not been played. Music has not been checked apart from the other sound.
 Not yet tried: the card after a change of disc, the player's port 2.
 
-## The way to a first save (for a test)
+## The route by script (2026-12-28, engine 042dc5e4, SKYNET, hidden window)
 
-Title: START until "New game / Load game". Codec: SELECT, right = +0.01, up = call (PTT), down = memory. Mei Ling does not
-answer on the dock; she does at the heliport. "Complete" after a load waits for CIRCLE, then "Read mission log?".
+`tools/run/route.py dock|save|load`, checked in memory, pictures and `figures.txt` in `logs/route`. All three passed:
+
+| Part | What the game showed | Figures |
+|---|---|---|
+| `dock` | New game, opening, Snake walks on the dock, Codec opens | 29.9 pictures a second, 0 hitches, 0 underruns in 10 s, SPU peak 30662 |
+| `save` | Heliport (by the memory shortcut), Mei Ling saves on card 1 | card holds `BASLUS-00594G` and `s01a` |
+| `load` | New process, "Load game", Snake walks at the heliport | 29.9 pictures a second, 0 hitches, 0 underruns in 10 s, SPU peak 19214 |
+
+Every part: 0 unknown dispatches, 12 instructions in the interpreter. Not covered: the dock's elevator and end, music
+apart from the other sound, a 30-minute run.
+
+`CARDS=<folder>` gives `save` and `load` a fresh card: the script's menu presses count on an empty one. A title with a save
+on the card has "Load game" already selected. After a load: CIRCLE on "Complete", then "Read mission log?" (right, CIRCLE = No).
 
 ## Addresses (American disc 1 program, read in the running game)
 
 - `0x800B7500`: name of the current stage (8 bytes). `0x800B7528`: life (256 full; writing 0 does not kill, the bar stays empty).
-  `0x800B7520`: x, y, z of the player (16 bits each). `0x80116C04`: the table of `STAGE.DIR` in memory ({name[8], sector}).
+  `0x800AE188`: x, y, z of the player, live (16 bits each; `0x800B7520` only holds where the stage was entered). `0x80116C04`: the table of `STAGE.DIR` in memory ({name[8], sector}).
 - To reach another stage in a test: before "New game", write its sector over the sector of `s00a` in that table.
 
 ## Commands
