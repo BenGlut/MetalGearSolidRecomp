@@ -1,4 +1,4 @@
-# Facts for the public site. "played" = the game was played on that system; "built" = a kit was built and checked there; "untested" = neither.
+# Facts for the public site. "played" = the game was played on that system; "built" = a kit was built and checked there; "not tested" = neither.
 schema = 1
 id = "metal-gear-solid"
 name = "Metal Gear Solid Recompiled"
@@ -34,8 +34,17 @@ measured_on = "Mac mini M6"
 
 [systems]
 macos = "played"
-windows = "untested"
-linux = "untested"
+windows = "not tested"
+linux = "not tested"
+
+[hd]
+method = "none"
+switch = ""
+command = ""
+ai_pass = false
+time = ""
+size = ""
+needs = []
 
 [[adds]]
 id = "computer"
