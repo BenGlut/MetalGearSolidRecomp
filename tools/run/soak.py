@@ -12,8 +12,14 @@ rng = random.Random(1)
 def gaps():
     a = call('audio_stats'); o = a.get('out', {}); h = next(t for t in a['taps'] if t['name'] == 'host')
     return o.get('underruns'), h['frames'], {t['name']: t['peak'] for t in a['taps']}
+def menu_sound():
+    """Ten seconds at the choice of the level, no button pressed: whatever is heard there is its music alone. A player's build keeps no recording, only
+    counters: the share of samples that are audible, and the peaks since the start (before the volume setting)."""
+    def taps(): return {t['name']: t for t in call('audio_stats')['taps']}
+    a = taps(); do('wait:600'); b = taps(); shot('menu-sound')
+    say('MENU SOUND', {n: dict(samples=b[n]['frames'] - a[n]['frames'], audible=b[n]['audible'] - a[n]['audible'], peak_before=a[n]['peak'], peak=b[n]['peak']) for n in ('spu_out', 'cd_in')})
 def new_game():
-    to_menu(); do('circle:6 wait:300 wait:1500 turbo:1 wait:3600 wait:3600 wait:2400 turbo:0 wait:120')
+    to_menu(); menu_sound(); do('circle:6 wait:300 wait:1500 turbo:1 wait:3600 wait:3600 wait:2400 turbo:0 wait:120')
     for i in range(20):
         if stage() == 's00a' and moves(): return
         do('turbo:1 wait:900 turbo:0 wait:60')
