@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""soak.py <minutes>: a long run on the dock as a player goes, without a stop: new game, then random walking, crawling, punches, first
+person and Codec calls; a caught or dead Snake continues. Each minute goes to logs/soak.jsonl: the game's speed, pictures drawn, sound gaps,
+memory, stage, unknown dispatches, and the clock time of every gap. Fails on unknown code, on a picture that stands still, on a game that
+does not answer. Speed counts only on a computer doing nothing else.
+tools/run/run.sh <build folder> tools/run/soak.py 30"""
+import json, os, random, subprocess, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+MINUTES = float(sys.argv[1]); sys.argv = [sys.argv[0], 'soak']
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'route.py')).read().split("\nto_menu()\nif PART")[0])   # the route's helpers
+rng = random.Random(1)
+def gaps():
+    a = call('audio_stats'); o = a.get('out', {}); h = next(t for t in a['taps'] if t['name'] == 'host')
+    return o.get('underruns'), h['frames'], {t['name']: t['peak'] for t in a['taps']}
+def new_game():
+    to_menu(); do('circle:6 wait:300 wait:1500 turbo:1 wait:3600 wait:3600 wait:2400 turbo:0 wait:120')
+    for i in range(20):
+        if stage() == 's00a' and moves(): return
+        do('turbo:1 wait:900 turbo:0 wait:60')
+    fail(f'no control of Snake, stage {stage()!r}')
+new_game()
+pid = subprocess.run(['lsof', '-nP', '-iTCP:4475', '-sTCP:LISTEN', '-t'], capture_output=True, text=True).stdout.split()[0]
+start = time.time(); minute = 0; f0, t0 = frame(), time.time(); g0 = gaps(); still, before, under, gaps_at, stages, deaths = 0, None, g0[0], [], set(), 0
+open(f'{W}/logs/soak.jsonl', 'w').close()
+while time.time() - start < MINUTES * 60:
+    u = gaps()[0]
+    if u != under: gaps_at.append([time.strftime('%Y-%m-%d %H:%M:%S'), u - under]); say('GAP', gaps_at[-1]); under = u
+    stages.add(stage())
+    if u16(LIFE) == 0 or u16(LIFE) > 256:                        # Game Over: CIRCLE or START continues
+        deaths += 1; do('wait:400 start:6 wait:200 circle:6 wait:600')
+    r = rng.random()
+    if r < 0.70:
+        keys = rng.choice(['up', 'down', 'left', 'right', 'up+left', 'up+right', 'down+left', 'down+right'])
+        do(f'{keys}:{rng.randint(20, 90)} wait:{rng.randint(4, 30)}')
+    elif r < 0.78: do('cross:6 wait:40 up:60 cross:6 wait:30')   # down, crawl, up again
+    elif r < 0.86: do('circle:6 wait:10 circle:6 wait:10 circle:6 wait:30')
+    elif r < 0.92: do('triangle:90 wait:20')
+    elif r < 0.96: do('select:6 wait:240 select:6 wait:200')     # the Codec and back
+    else: do('start:6 wait:120 start:6 wait:60')                 # pause
+    if time.time() - start >= (minute + 1) * 60:
+        minute += 1; f1, t1 = frame(), time.time(); g1 = gaps()
+        rss = int(subprocess.run(['ps', '-o', 'rss=', '-p', pid], capture_output=True, text=True).stdout or 0) // 1024
+        new = pixels(shot(f'minute-{minute}')); still = still + 1 if same(before, new, 0.01) else 0; before = new
+        perf = call('perf', window_ms=5000)
+        row = dict(minute=minute, stage=stage(), vblanks_per_s=round((f1 - f0) / (t1 - t0), 2), perf=perf, gaps=g1[0] - g0[0],
+                   host_s=round((g1[1] - g0[1]) / 44100, 1), peaks=g1[2], rss_mb=rss, continues=deaths, unknown=call('dispatch_stats').get('miss_total'),
+                   at=time.strftime('%Y-%m-%d %H:%M:%S'), gaps_at=gaps_at); gaps_at = []
+        open(f'{W}/logs/soak.jsonl', 'a').write(json.dumps(row) + '\n'); say('SOAK', row)
+        if still >= 2: fail('the picture did not change for three minutes')
+        f0, t0, g0 = f1, t1, g1
+say('stages seen', sorted(stages), 'continues', deaths)
+report()
+say('SOAK OK')

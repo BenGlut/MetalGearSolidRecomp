@@ -62,7 +62,7 @@ def moves():
     a = player(); do('wait:40'); b = player(); do('up:30 left:30 wait:20'); return a == b and player() != b
 def saved():
     """The card file that holds the game's save, or None."""
-    return next((p for p in glob.glob(f'{CARDS}/**', recursive=True) if os.path.isfile(p) and b'BASLUS-00594G' in open(p, 'rb').read()), None)
+    return next((p for p in glob.glob(f'{CARDS}/**/*.mcd', recursive=True) if os.path.isfile(p) and b'BASLUS-00594G' in open(p, 'rb').read()), None)
 def heliport():
     """Before "New game": the dock's entry of the stage table gets the heliport's sector."""
     KEEP.update({DOCK_SECTOR: 0xDC, DOCK_SECTOR + 1: 0x0E})

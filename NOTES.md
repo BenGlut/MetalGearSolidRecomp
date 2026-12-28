@@ -67,6 +67,14 @@ apart from the other sound, a 30-minute run.
 `CARDS=<folder>` gives `save` and `load` a fresh card: the script's menu presses count on an empty one. A title with a save
 on the card has "Load game" already selected. After a load: CIRCLE on "Complete", then "Read mission log?" (right, CIRCLE = No).
 
+## Release tests
+
+- `tools/run/kit.sh <kit.zip> <new folder>`: the set-up as a new player does it, by clicks in the launcher.
+- `tools/run/route.py dock|save|load` on the kit's `build-release`, with `IR=4x` for the pictures of the README.
+- `tools/run/soak.py 30`: thirty minutes on the dock; `REAL_SOUND=1` with the volume at 0 to count sound gaps.
+- `tools/run/film.py <folder>` on the `quick` build (`tools/run/build.sh quick`), which keeps the sound it made; the walk is
+  `tools/run/film_plan.txt`.
+
 ## Addresses (American disc 1 program, read in the running game)
 
 - `0x800B7500`: name of the current stage (8 bytes). `0x800B7528`: life (256 full; writing 0 does not kill, the bar stays empty).
