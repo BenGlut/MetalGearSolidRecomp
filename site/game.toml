@@ -28,14 +28,14 @@ windows = []
 linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang", "development files of zlib, OpenGL, X11, Wayland and the sound system (the Ubuntu 24.04 command is in the README)"]
 
 [build]
-time = "TO CHECK"
+time = "about 5 minutes"
 memory = ""
-measured_on = "TO CHECK"
+measured_on = "Mac mini M6"
 
 [systems]
-macos = "TO CHECK"
-windows = "TO CHECK"
-linux = "TO CHECK"
+macos = "played"
+windows = "untested"
+linux = "untested"
 
 [[adds]]
 id = "computer"

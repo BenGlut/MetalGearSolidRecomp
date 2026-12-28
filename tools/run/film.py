@@ -5,9 +5,9 @@ sound; both plays must end on the same picture. Needs a build that keeps its sou
 IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh build-quick tools/run/film.py <folder>"""
 import os, struct, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.abspath(sys.argv[1]); sys.argv = [sys.argv[0], 'film']
+TAKE = os.path.abspath(sys.argv[1]); sys.argv = [sys.argv[0], 'film']
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'route.py')).read().split("\nto_menu()\nif PART")[0])   # the route's helpers
-os.makedirs(f'{OUT}/frames', exist_ok=True)
+os.makedirs(f'{TAKE}/frames', exist_ok=True)
 IR = os.environ.get('IR', ''); SHOT = 'screenshot_hires' if IR else 'screenshot_file'
 # the walk: (buttons, VBlanks); 1800 VBlanks = 30 s. Changed by hand after looking at the pictures.
 PLAN = [l.split(':') for l in open(os.environ.get('PLAN', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'film_plan.txt'))).read().split()]
@@ -27,7 +27,7 @@ def play(one_by_one):
         if one_by_one:
             for _ in range(int(n) // 2):
                 if not call('step', frames=2, wait=True).get('ok'): fail('no step')
-                if not call(SHOT, path=f'{OUT}/frames/f{at:04d}.png').get('ok'): fail('no picture')
+                if not call(SHOT, path=f'{TAKE}/frames/f{at:04d}.png').get('ok'): fail('no picture')
                 at += 1
         elif not call('step', frames=int(n) // 2 * 2, wait=True).get('ok'): fail('no step')
     return first, tap(), at
@@ -40,20 +40,20 @@ if not call('pause').get('ok'): fail('no pause (PSX_X_DEBUG_PAUSE=1 is missing)'
 state('save'); state('load'); call('step', frames=100, wait=True)   # the first load in a run of the program does not replay the same
 _, _, pictures = play(True)
 first, last, _ = play(False)
-if not call(SHOT, path=f'{OUT}/again.png').get('ok'): fail('no picture')
-same_end = open(f'{OUT}/again.png', 'rb').read() == open(f'{OUT}/frames/f{pictures - 1:04d}.png', 'rb').read()
-r = call('audio_wav', path=f'{OUT}/sound.wav', tap=0, start=str(first), count=str(last - first))
+if not call(SHOT, path=f'{TAKE}/again.png').get('ok'): fail('no picture')
+same_end = open(f'{TAKE}/again.png', 'rb').read() == open(f'{TAKE}/frames/f{pictures - 1:04d}.png', 'rb').read()
+r = call('audio_wav', path=f'{TAKE}/sound.wav', tap=0, start=str(first), count=str(last - first))
 if not r.get('ok'): fail(f'no sound: {r}')
 call('continue')
 miss = call('dispatch_stats').get('miss_total')
-w, h = struct.unpack('>II', open(f'{OUT}/frames/f0000.png', 'rb').read()[16:24])
-open(f'{OUT}/take.txt', 'w').write(f'''Metal Gear Solid (USA) on macOS
+w, h = struct.unpack('>II', open(f'{TAKE}/frames/f0000.png', 'rb').read()[16:24])
+open(f'{TAKE}/take.txt', 'w').write(f'''Metal Gear Solid (USA) on macOS
 pictures: frames/f0000.png to f{pictures - 1:04d}.png, {pictures}, every picture of the game, 30 a second, {w}x{h}, internal resolution {IR or "native"}
 sound: sound.wav, 44100 Hz stereo, {last - first} samples ({(last - first) / 44100:.2f} s), the same buttons played again from the same save state
 the second play {"ends on the same picture, byte for byte" if same_end else "DOES NOT END on the same picture"}
 the dock, stage {stage()}, played by a script, not a person
 unknown dispatches: {miss}
 ''')
-print(open(f'{OUT}/take.txt').read())
+print(open(f'{TAKE}/take.txt').read())
 if miss != 0: fail('code was called that nobody translated')
 print('FILM OK')

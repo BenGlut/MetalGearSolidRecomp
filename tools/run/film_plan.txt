@@ -1,1 +1,1 @@
-wait:120 up:90 left:60 wait:60 up:120 wait:60 cross:6 wait:60 up:180 cross:6 wait:60 right:90 wait:60 up:90 triangle:120 wait:60 left:90 up:90 wait:60 right:120 up:120 wait:90
+wait:120 right:60 wait:40 left:90 wait:30 up:60 wait:60 cross:6 wait:40 up:240 up:240 wait:20 cross:6 wait:60 up:100 wait:240 triangle:180 wait:220

@@ -9,6 +9,7 @@ First public version:
 
 Not yet: it stops at the end of disc 1 (no disc change), other pressings and regions, HD textures (planned for 0.2.0).
 
-Tested by a script on macOS (Apple Silicon): TO CHECK
+Tested by a script on macOS (Apple Silicon): set-up from the kit, the dock, the Codec, a 30-minute run, saving and loading.
+The dock was not finished: the heliport was reached with a test jump. Windows and Linux are not tested yet.
 
 Not tested: a real controller, a person playing.

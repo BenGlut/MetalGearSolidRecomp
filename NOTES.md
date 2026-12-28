@@ -71,9 +71,22 @@ on the card has "Load game" already selected. After a load: CIRCLE on "Complete"
 
 - `tools/run/kit.sh <kit.zip> <new folder>`: the set-up as a new player does it, by clicks in the launcher.
 - `tools/run/route.py dock|save|load` on the kit's `build-release`, with `IR=4x` for the pictures of the README.
-- `tools/run/soak.py 30`: thirty minutes on the dock; `REAL_SOUND=1` with the volume at 0 to count sound gaps.
+- `tools/run/sound_soak.sh <built folder> 30`: thirty minutes on the dock (`soak.py`) on the real sound device at volume 0,
+  to count sound gaps. Alone on the machine if the figure is to be 0.
+- `tools/run/media.py`: the film, the README's moving picture and a still, from a take.
 - `tools/run/film.py <folder>` on the `quick` build (`tools/run/build.sh quick`), which keeps the sound it made; the walk is
   `tools/run/film_plan.txt`.
+
+Measured for 0.1.0 (28 December 2026, Mac mini M6, the kit's own build):
+
+- Set-up from the zip to the game's window: 272 s; folder 2.8 GB.
+- Dock, save at the heliport, load after a restart: pass; dock 29.9 new pictures a second; 0 unknown code, 12 interpreted.
+- 30 minutes: passed, 1805 s of sound, 22 gaps in minutes 5, 17, 19 and 30, each at a moment when other games on the machine
+  were late too (`shared/stalls.py`). An earlier run of 26 minutes had 0 gaps. Flooded part: 19.9 pictures a second at full
+  speed.
+- Film take: 906 pictures, 30.3 s of sound, both plays end on the same picture; mean -24 dB, peak -8 dB.
+- Not done: the end of the dock (the guards end the script's run; `route.py save` reaches the heliport by writing the stage
+  table), Windows and Linux kits.
 
 ## Addresses (American disc 1 program, read in the running game)
 
