@@ -1,1 +1,14 @@
-Not released yet. The release workflow stops while this line is here: TO CHECK
+Metal Gear Solid for the PlayStation (USA (NTSC), SLUS-00594), running as a native program.
+
+First public version:
+
+- Disc 1 of the American version, first pressing (not "Rev 1"), set up from your own disc image (.cue and .bin): no game data
+  is included.
+- No BIOS file to find: the free OpenBIOS is built in.
+- The console's own speed, about 30 new pictures a second.
+
+Not yet: it stops at the end of disc 1 (no disc change), other pressings and regions, HD textures (planned for 0.2.0).
+
+Tested by a script on macOS (Apple Silicon): TO CHECK
+
+Not tested: a real controller, a person playing.
