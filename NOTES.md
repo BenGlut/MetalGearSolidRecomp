@@ -10,10 +10,32 @@
 
 ## Code
 
-To be studied: other code files (`tools/study/scan_code.py`), overlays and their load addresses, frame step, pads.
+- One overlay slot, `0x800C5968` (above the program, which ends at `0x800AE800`, so no `overlay_region_floor`). Each stage of
+  `MGS/STAGE.DIR` (96 stages) has one code file there (cache mode `s`, extension `b`): 94 files, 90 distinct, 8.1 MB up to the
+  end of their code. It begins with a table of {actor id, function}: 1,531 entry points. The base was found from the calls (all
+  94 agree) and the program names it at `0x8008F024`. No other file of the disc holds code. Compiled ahead:
+  `tools/study/make_overlay_recipe.py` writes `aot/overlays.json`. Not yet seen: whether the pipeline accepts it, how long the build takes.
+- `STAGE.DIR`: a table of {name[8], sector}; each stage has a header sector of {u16 id, u8 cache mode, u8 extension, u32 size},
+  then the files, each padded to a sector; the cache files (`c`) share one block.
 
-- Overlays known ahead go in `aot/overlays.json` (psxrecomp docs/AOT_SHARDING.md); the build takes it when it is there.
-- When one loads below 0x800AE800, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
+## The other discs (American and French)
+
+- **American disc 2 (SLUS-00776) has the same program as disc 1, byte for byte** (`SLUS_005.94` = `SLUS_007.76`): one build
+  serves both. Its `STAGE.DIR` differs (4 KB shorter): compare its code files with disc 1's and add the new ones to the recipe.
+- Rev 1: disc 1 and disc 2 share one program too, another one than the first pressing (entry `0x8009B9B0`): a second build.
+- France: program 364 KB (+ `MGS/MGS1.EXE` on disc 1), entry `0x80066A98`: another layout, after 0.1.0. Check copy protection
+  in memory first.
+
+## Disc facts that decide the port
+
+- **Films:** `MGS/ZMOVIE.STR` (47 MB, MDEC). Most cutscenes are drawn by the game from `MGS/DEMO.DAT` (258 MB, streamed).
+- **Sound:** Codec and cutscene voices in `MGS/VOX.DAT`, Codec script `RADIO.DAT`, faces `FACE.DAT`; music and effects are files of
+  each stage (`s`: `w`, `m`, `e`). No CD audio track.
+- **Saves:** memory card, `BASLUS-00594`.
+- **Port 2:** one fight of the game asks the player to move the pad to port 2 (from knowledge of the game, not yet read in the code):
+  with `players = 1` check that the launcher still allows it. The game also looks at the memory card for saves of other games.
+- **Copy protection:** none found on the American discs.
+- **Pads:** digital and analog (DualShock) to be read; `game.toml` says digital for now.
 
 ## Commands
 
