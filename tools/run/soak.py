@@ -18,6 +18,13 @@ def new_game():
         if stage() == 's00a' and moves(): return
         do('turbo:1 wait:900 turbo:0 wait:60')
     fail(f'no control of Snake, stage {stage()!r}')
+def stuck():
+    """No arrow moves Snake: a lost START press left the game paused."""
+    p = player()
+    for d in ('up', 'down', 'left', 'right'):
+        do(f'{d}:20 wait:10')
+        if player() != p: return False
+    return True
 new_game()
 pid = subprocess.run(['lsof', '-nP', f'-iTCP:{os.environ.get("PORT") or 4475}', '-sTCP:LISTEN', '-t'], capture_output=True, text=True).stdout.split()[0]
 start = time.time(); minute = 0; f0, t0 = frame(), time.time(); g0 = gaps(); still, before, under, gaps_at, stages, deaths = 0, None, g0[0], [], set(), 0
@@ -36,7 +43,9 @@ while time.time() - start < MINUTES * 60:
     elif r < 0.86: do('circle:6 wait:10 circle:6 wait:10 circle:6 wait:30')
     elif r < 0.92: do('triangle:90 wait:20')
     elif r < 0.96: do('select:6 wait:240 select:6 wait:200')     # the Codec and back
-    else: do('start:6 wait:120 start:6 wait:60')                 # pause
+    else:                                                        # pause
+        do('start:6 wait:120 start:6 wait:60')
+        if stuck(): say('still paused, START again'); do('start:6 wait:120')
     if time.time() - start >= (minute + 1) * 60:
         minute += 1; f1, t1 = frame(), time.time(); g1 = gaps()
         rss = int(subprocess.run(['ps', '-o', 'rss=', '-p', pid], capture_output=True, text=True).stdout or 0) // 1024
