@@ -42,7 +42,8 @@ for name, stage in stages():
         key = sha(body[:end])
         if key in seen: continue
         seen[key] = name
-        images.append({'file': 'MGS/STAGE.DIR', 'file_offset': hex(off), 'base': '0x0', 'address': '0x0', 'size': hex(end),
+        # 'address' is the image's offset in STAGE.DIR: the pipeline names an image by file, address and size.
+        images.append({'file': 'MGS/STAGE.DIR', 'file_offset': '0x0', 'base': '0x0', 'address': hex(off), 'size': hex(end),
                        'sha256': key, 'load_addr': hex(BASE).upper().replace('X', 'x'), 'entries': [f'0x{a:08X}' for a in sorted(set(entries))],
                        'stage': name})
 
