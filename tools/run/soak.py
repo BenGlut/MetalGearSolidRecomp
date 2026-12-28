@@ -3,7 +3,7 @@
 person and Codec calls; a caught or dead Snake continues. Each minute goes to logs/soak.jsonl: the game's speed, pictures drawn, sound gaps,
 memory, stage, unknown dispatches, and the clock time of every gap. Fails on unknown code, on a picture that stands still, on a game that
 does not answer. Speed counts only on a computer doing nothing else.
-tools/run/run.sh <build folder> tools/run/soak.py 30"""
+tools/run/run.sh <build folder> tools/run/soak.py 20"""
 import json, os, random, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 MINUTES = float(sys.argv[1]); sys.argv = [sys.argv[0], 'soak']
@@ -13,13 +13,13 @@ def gaps():
     a = call('audio_stats'); o = a.get('out', {}); h = next(t for t in a['taps'] if t['name'] == 'host')
     return o.get('underruns'), h['frames'], {t['name']: t['peak'] for t in a['taps']}
 def menu_sound():
-    """Ten seconds at the choice of the level, no button pressed: whatever is heard there is its music alone. A player's build keeps no recording, only
+    """Ten seconds at the title menu, no button pressed: whatever is heard there is its music alone. A player's build keeps no recording, only
     counters: the share of samples that are audible, and the peaks since the start (before the volume setting)."""
     def taps(): return {t['name']: t for t in call('audio_stats')['taps']}
     a = taps(); do('wait:600'); b = taps(); shot('menu-sound')
     say('MENU SOUND', {n: dict(samples=b[n]['frames'] - a[n]['frames'], audible=b[n]['audible'] - a[n]['audible'], peak_before=a[n]['peak'], peak=b[n]['peak']) for n in ('spu_out', 'cd_in')})
 def new_game():
-    to_menu(); menu_sound(); do('circle:6 wait:300 wait:1500 turbo:1 wait:3600 wait:3600 wait:2400 turbo:0 wait:120')
+    do('wait:1200 start:6 wait:200 start:6 wait:300'); menu_sound(); do('start:6 wait:250 shot:menu'); do('circle:6 wait:300 wait:1500 turbo:1 wait:3600 wait:3600 wait:2400 turbo:0 wait:120')
     for i in range(20):
         if stage() == 's00a' and moves(): return
         do('turbo:1 wait:900 turbo:0 wait:60')
