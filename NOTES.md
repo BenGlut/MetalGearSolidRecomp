@@ -14,7 +14,7 @@
   `MGS/STAGE.DIR` (96 stages) has one code file there (cache mode `s`, extension `b`): 94 files, 90 distinct, 8.1 MB up to the
   end of their code. It begins with a table of {actor id, function}: 1,531 entry points. The base was found from the calls (all
   94 agree) and the program names it at `0x8008F024`. No other file of the disc holds code. Compiled ahead:
-  `tools/study/make_overlay_recipe.py` writes `aot/overlays.json`. Not yet seen: whether the pipeline accepts it, how long the build takes.
+  `tools/study/make_overlay_recipe.py` writes `aot/overlays.json` (90 images, 334,751 static variants published).
 - `STAGE.DIR`: a table of {name[8], sector}; each stage has a header sector of {u16 id, u8 cache mode, u8 extension, u32 size},
   then the files, each padded to a sector; the cache files (`c`) share one block.
 
@@ -36,6 +36,19 @@
   with `players = 1` check that the launcher still allows it. The game also looks at the memory card for saves of other games.
 - **Copy protection:** none found on the American discs.
 - **Pads:** digital and analog (DualShock) to be read; `game.toml` says digital for now.
+
+## Seen running (2026-12-28, SKYNET, build of 24e07a6 + the recipe fix, hidden window)
+
+- Boot, logos, film, title menu (VR Training / New Game / Load Game), difficulty, opening, first Codec call (Campbell), the dock:
+  walking, crawling, guards with radar, Game Over and Continue, Codec opened with SELECT and tuned (PTT = up).
+- First run: 60.1 VBlanks a second, 0 unknown dispatches. The dock draws 29.9 pictures a second (the game's own rate), no hitch in 5 s.
+  Sound measured on the way there: SPU peak 30662, 11 underruns, after fast-forward: not a proof.
+
+## Addresses (American disc 1 program, read in the running game)
+
+- `0x800B7500`: name of the current stage (8 bytes). `0x800B7528`: life (256 full; writing 0 does not kill, the bar stays empty).
+  `0x800B7520`: x, y, z of the player (16 bits each). `0x80116C04`: the table of `STAGE.DIR` in memory ({name[8], sector}).
+- To reach another stage in a test: before "New game", write its sector over the sector of `s00a` in that table.
 
 ## Commands
 
