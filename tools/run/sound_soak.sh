@@ -11,4 +11,4 @@ body = re.search(r'(?ms)^\[audio\]\n(.*?)(?=^\[|\Z)', s); kept = ''.join(l for l
 open(p, 'w').write(s[:body.start(1)] + 'volume = 0\n' + kept + s[body.end(1):])
 PY
 rm -rf "$B/cache" saves-soak
-REAL_SOUND=1 IR=4x CARDS=saves-soak tools/run/run.sh "$B" tools/run/soak.py "$2"
+REAL_SOUND=1 IR=4x CARDS=saves-soak tools/run/run.sh "$B" "${SCRIPT:-tools/run/soak.py}" "$2"
