@@ -1,0 +1,8 @@
+# Metal Gear Solid: symbol map (psxrecomp/docs/SYMBOLS.md).
+
+[[func]]
+pc = 0x8009B9A8
+name = "BootEntry"
+emit = false
+status = "guessed"
+note = "SYSTEM.CNF / EXE entry PC (probe seed)"

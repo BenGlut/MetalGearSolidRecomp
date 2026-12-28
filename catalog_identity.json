@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Metal Gear Solid",
+    "id": "SLUS-00594",
+    "boot_exe": "SLUS_005.94"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "1998",
+    "region": "USA",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "Metal Gear Solid (USA) (Disc 1).cue",
+    "bin_name": "Metal Gear Solid (USA) (Disc 1).bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 705614112,
+      "md5": "f1ff786c5ff2fc4c0701a1fee068ea95",
+      "sha1": "848fcd22794526bfd093030c6d6ae6b632d87e4b",
+      "crc32": "51f233cd"
+    },
+    "disc_fp": "f4964c524064c7f4c0f19ecaa885c90965590ea69090001f006f372072a65641"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x8009B9A8",
+    "text_size": "0x0009E800",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 1672,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}
