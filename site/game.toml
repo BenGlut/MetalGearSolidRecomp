@@ -34,8 +34,8 @@ measured_on = "Mac mini M6"
 
 [systems]
 macos = "played"
-windows = "not tested"
-linux = "not tested"
+windows = "built"
+linux = "built"
 
 [hd]
 method = "none"

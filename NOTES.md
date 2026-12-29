@@ -61,7 +61,8 @@ Not yet tried: the card after a change of disc, the player's port 2.
 | `save` | Heliport (by the memory shortcut), Mei Ling saves on card 1 | card holds `BASLUS-00594G` and `s01a` |
 | `load` | New process, "Load game", Snake walks at the heliport | 29.9 pictures a second, 0 hitches, 0 underruns in 10 s, SPU peak 19214 |
 
-Every part: 0 unknown dispatches, 12 instructions in the interpreter. Not covered: the dock's elevator and end, music
+Every part: 0 unknown dispatches; 12 instructions in the interpreter in `save` and `load`, about 0.87 million in `dock`
+(its new game and opening). Not covered: the dock's elevator and end, music
 apart from the other sound, a 30-minute run.
 
 `CARDS=<folder>` gives `save` and `load` a fresh card: the script's menu presses count on an empty one. A title with a save
@@ -71,22 +72,43 @@ on the card has "Load game" already selected. After a load: CIRCLE on "Complete"
 
 - `tools/run/kit.sh <kit.zip> <new folder>`: the set-up as a new player does it, by clicks in the launcher.
 - `tools/run/route.py dock|save|load` on the kit's `build-release`, with `IR=4x` for the pictures of the README.
-- `tools/run/sound_soak.sh <built folder> 30`: thirty minutes on the dock (`soak.py`) on the real sound device at volume 0,
+- `tools/run/sound_soak.sh <built folder> 20`: twenty minutes on the dock (`soak.py`) on the real sound device at volume 0,
   to count sound gaps. Alone on the machine if the figure is to be 0.
+- `SCRIPT=tools/run/loadgap.py tools/run/sound_soak.sh <built folder> 1`: a new game at normal speed, gaps and speed through the
+  opening (the long run fast-forwards it). `tools/run/gp0.py` reads what a picture's drawing commands sample.
 - `tools/run/media.py`: the film, the README's moving picture and a still, from a take.
 - `tools/run/film.py <folder>` on the `quick` build (`tools/run/build.sh quick`), which keeps the sound it made; the walk is
   `tools/run/film_plan.txt`.
 
-Measured for 0.1.0 (28 December 2026, Mac mini M6, the kit's own build):
+Measured before that fix (28 December 2026, Mac mini M6, the kit's own build, engine `042dc5e4`):
 
 - Set-up from the zip to the game's window: 272 s; folder 2.8 GB.
-- Dock, save at the heliport, load after a restart: pass; dock 29.9 new pictures a second; 0 unknown code, 12 interpreted.
+- Dock, save at the heliport, load after a restart: pass; dock 29.9 new pictures a second; 0 unknown code, 12 interpreted in the save and the load.
 - 30 minutes: passed, 1805 s of sound, 22 gaps in minutes 5, 17, 19 and 30, each at a moment when other games on the machine
   were late too (`shared/stalls.py`). An earlier run of 26 minutes had 0 gaps. Flooded part: 19.9 pictures a second at full
   speed.
 - Film take: 906 pictures, 30.3 s of sound, both plays end on the same picture; mean -24 dB, peak -8 dB.
 - Not done: the end of the dock (the guards end the script's run; `route.py save` reaches the heliport by writing the stage
   table), Windows and Linux kits.
+
+## The opening below the console's speed (found and fixed, 29 December 2026)
+
+A new game's opening ran at 38 to 48 VBlanks a second instead of 60 on a Mac mini M4, with 19 to 23 sound gaps each time, at
+native resolution too. Its water ripple redraws the picture from itself, 226 textured rectangles a picture. The engine's GL
+renderer refreshed its copy of video memory whenever a draw's texture page met anything drawn since, so 226 times a picture,
+and on Apple's GL each copy submits a command buffer. The engine now tests the texels the draw can read
+(psxrecomp `1fd342a8`): 60.4 VBlanks a second and 0 gaps, and the pictures look the same. The long run fast-forwards the
+opening, which is why it did not show this.
+
+Measured with the kit of commit `e466f18` (engine `1fd342a8`), Mac mini M4 (BB8), nothing else running:
+
+- Set-up from the zip to the game's window: 351 s.
+- 20 minutes: 1200 s, 0 sound gaps, 60.0 VBlanks a second, 20 to 30 new pictures a second, 0 unknown code.
+- Title menu: the music is heard (437,214 of 444,073 samples audible, peak 16,343).
+- The opening at normal speed: 0 gaps, 60.4 VBlanks a second.
+
+The same kit on Mac mini M6 (SKYNET): set-up 325 s, folder 2.8 GB; `route.py dock|save|load` at 4x all pass, 29.9 pictures a
+second, 0 hitches, 0 gaps in the 10 s windows, 0 unknown code (interpreter: 745,036 instructions in `dock`, 12 in the others).
 
 ## Addresses (American disc 1 program, read in the running game)
 

@@ -70,9 +70,9 @@
 
 | | | |
 |---|---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | By a script, not by a person: the menus, the dock, the Codec, a 30-minute run without a stop, and a save at the heliport loaded after a restart. The script did not get past the guards on the dock: the heliport was reached with a test jump. The rest of the game is not tested |
-| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The game runs at the console's speed, about 30 new pictures a second on the dock and 20 in its flooded part (Mac mini M6, 4x resolution; not compared with a console) |
-| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Sound plays; nobody has listened to it yet. One 26-minute run had no gap; the 30-minute run had 22 short gaps, at moments when the test computer was busy with other games |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Played** | By a script, not by a person: the menus, the dock, the Codec, a 20-minute run without a stop, and a save at the heliport loaded after a restart. The script did not get past the guards on the dock: the heliport was reached with a test jump. The rest of the game is not tested |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | The game runs at the console's speed, about 30 new pictures a second on the dock and 20 in its flooded part (Mac mini M4 and M6, 4x resolution; not compared with a console) |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Sound plays, the title music too; nobody has listened to it yet. No gap in a 20-minute run, nor in the opening at normal speed (Mac mini M4, doing nothing else) |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved with Mei Ling at the heliport, then loaded after a restart |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Language** | English only, like the American disc |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
@@ -90,7 +90,7 @@ place in the game.
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| Set up and played by a script (Apple Silicon) | Not tested yet | Not tested yet |
+| Set up and played by a script (Apple Silicon) | Not played yet | Not played yet |
 
 All three are on the **[latest release page](https://github.com/BenGlut/MetalGearSolidRecomp/releases/latest)**. Unzip yours
 into a folder of its own, for example `Documents/Metal Gear Solid`.
