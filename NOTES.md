@@ -153,6 +153,16 @@ elevator and shoots him there. The crossing has to start when both patrols look 
 - **Dithering:** the three modes compared at 4x with the pack at the dock's door: `on` draws a checkerboard of 4-pixel dots over the
   textures; `off` and `fine` are clean. Chosen: `off` (`game.toml`).
 
+Release tests of 0.2.0 (29 December, kit of commit `0811e22`, engine `kit-common-next-6`):
+
+- Kit unzipped over 0.1.0 (M6): the launcher asks **Generate & rebuild**; memory cards, settings and a save state of 0.1.0 are
+  still there and read. A state saved without HD loads without HD until the game loads its next area.
+- HD turned on in the launcher of that folder: pack made in 351 s; from New Game, 125262 of 125270 textured draws of the dock
+  replaced.
+- 20 minutes with HD on a Mac mini M4 with nothing else running (`sound_soak.sh`): 60.0 VBlanks a second in every minute, 20 to 30
+  new pictures a second, 0 unknown code, 1 sound gap (minute 9, as the game loaded: no picture for 4 s), 64 hitches, the worst 650 ms.
+- The ride up to the heliport has a blocky wall with or without HD: the game draws its own picture back over the screen there.
+
 ## Addresses (American disc 1 program, read in the running game)
 
 - `0x800B7500`: name of the current stage (8 bytes). `0x800B7528`: life (256 full; writing 0 does not kill, the bar stays empty).

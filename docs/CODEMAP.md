@@ -139,10 +139,10 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
   - 16: 94 agree) and the program names it at `0x8008F024`. No other file of the disc holds code. Compiled ahead:
   - 25: - Rev 1: disc 1 and disc 2 share one program too, another one than the first pressing (entry `0x8009B9B0`): a second build.
   - 26: - France: program 364 KB (+ `MGS/MGS1.EXE` on disc 1), entry `0x80066A98`: another layout, after 0.1.0. Check copy protection
-  - 158: - `0x800B7500`: name of the current stage (8 bytes). `0x800B7528`: life (256 full; writing 0 does not kill, the bar stays empty).
-  - 159: `0x800AE188`: x, y, z of the player, live (16 bits each; `0x800B7520` only holds where the stage was entered). `0x80116C04`: the table of `STAGE.DIR` in memory ({name[8], sector}).
-  - 161: - On the dock: the two guards at `0x80168A60` and `0x80169FA0` (x, y, z at +0, where they look at +10, 4096 a turn, 0 = +z);
-  - 162: `0x800B75AC` is not zero during an alert. The life word stays at 256 on the Game Over screen.
+  - 168: - `0x800B7500`: name of the current stage (8 bytes). `0x800B7528`: life (256 full; writing 0 does not kill, the bar stays empty).
+  - 169: `0x800AE188`: x, y, z of the player, live (16 bits each; `0x800B7520` only holds where the stage was entered). `0x80116C04`: the table of `STAGE.DIR` in memory ({name[8], sector}).
+  - 171: - On the dock: the two guards at `0x80168A60` and `0x80169FA0` (x, y, z at +0, where they look at +10, 4096 a turn, 0 = +z);
+  - 172: `0x800B75AC` is not zero during an alert. The life word stays at 256 on the Game Over screen.
 - `tools/study/make_overlay_recipe.py`
   - 3: MGS/STAGE.DIR holds the stages; each stage has one code file (cache mode 's', extension 'b') that the program loads at 0x800C5968
   - 10: BASE, JR = 0x800C5968, 0x03E00008
