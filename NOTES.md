@@ -47,8 +47,8 @@
 **Save and load** (same day, same build): at the heliport Mei Ling (Codec 140.96) saves on card 1 ("Heliport, disc 1",
 file `BASLUS-00594G000...`); game closed, started again, "Load game", mission log declined: Snake walks at the heliport.
 After the load: 29.9 pictures a second, 0 hitches, 0 unknown dispatches, sound output peak 21274, 0 underruns (a few minutes, hidden
-window: not a 30-minute proof). The heliport was reached by the shortcut below, not through the dock's elevator: the elevator
-and the dock's end have not been played. Music has not been checked apart from the other sound.
+window: not a 30-minute proof). The heliport was reached by the shortcut below; the dock's elevator was played the next day
+("The dock to the heliport"). Music has not been checked apart from the other sound.
 Not yet tried: the card after a change of disc, the player's port 2.
 
 ## The route by script (2026-12-28, engine 042dc5e4, SKYNET, hidden window)
@@ -62,7 +62,7 @@ Not yet tried: the card after a change of disc, the player's port 2.
 | `load` | New process, "Load game", Snake walks at the heliport | 29.9 pictures a second, 0 hitches, 0 underruns in 10 s, SPU peak 19214 |
 
 Every part: 0 unknown dispatches; 12 instructions in the interpreter in `save` and `load`, about 0.87 million in `dock`
-(its new game and opening). Not covered: the dock's elevator and end, music
+(its new game and opening). Not covered by this route: the dock's elevator and end (see "The dock to the heliport"), music
 apart from the other sound, a 30-minute run.
 
 `CARDS=<folder>` gives `save` and `load` a fresh card: the script's menu presses count on an empty one. A title with a save
@@ -88,8 +88,7 @@ Measured before that fix (28 December 2026, Mac mini M6, the kit's own build, en
   were late too (`shared/stalls.py`). An earlier run of 26 minutes had 0 gaps. Flooded part: 19.9 pictures a second at full
   speed.
 - Film take: 906 pictures, 30.3 s of sound, both plays end on the same picture; mean -24 dB, peak -8 dB.
-- Not done: the end of the dock (the guards end the script's run; `route.py save` reaches the heliport by writing the stage
-  table), Windows and Linux kits.
+- Not done in that round: the end of the dock (played on the 29th, below), Windows and Linux kits.
 
 ## The opening below the console's speed (found and fixed, 29 December 2026)
 
@@ -110,11 +109,35 @@ Measured with the kit of commit `e466f18` (engine `1fd342a8`), Mac mini M4 (BB8)
 The same kit on Mac mini M6 (SKYNET): set-up 325 s, folder 2.8 GB; `route.py dock|save|load` at 4x all pass, 29.9 pictures a
 second, 0 hitches, 0 gaps in the 10 s windows, 0 unknown code (interpreter: 745,036 instructions in `dock`, 12 in the others).
 
+## The dock to the heliport (29 December 2026, SKYNET, the kit's build of e466f18)
+
+`tools/run/dock_proof.py` played it in one run from New Game (Easy), with the pad alone: memory read, never written, no
+savestate. The game is stepped frame by frame, so the run plays the same every time; `tools/run/dock_inputs.txt` holds
+every button pressed (frames, then buttons).
+
+| Frame | Stage in memory | What happens |
+|---|---|---|
+| 13503 | `s00a` | Snake is given to the pad |
+| 14021 | `s00a` | Under the structure to the north, out on the dock |
+| 18303 | `s00a` | The elevator has come down; Snake leaves his hiding place |
+| 18947 | `s00a` | In the elevator, seen by nobody |
+| 19853 | `d00a` | The ride up |
+| 22861 | `d01a` | The scene above |
+| 30679 | `s01a` | The heliport, with its Codec briefing |
+
+Life 256 all along, no alert, 0 unknown dispatches.
+
+What decided it: the elevator comes down on its own about 2500 frames after control, Snake hidden or not. A guard stands at
+its door at that moment, so waiting in front of it ends in an alert. A guard who has raised the alert follows Snake into the
+elevator and shoots him there. The crossing has to start when both patrols look away, and nobody must see it.
+
 ## Addresses (American disc 1 program, read in the running game)
 
 - `0x800B7500`: name of the current stage (8 bytes). `0x800B7528`: life (256 full; writing 0 does not kill, the bar stays empty).
   `0x800AE188`: x, y, z of the player, live (16 bits each; `0x800B7520` only holds where the stage was entered). `0x80116C04`: the table of `STAGE.DIR` in memory ({name[8], sector}).
 - To reach another stage in a test: before "New game", write its sector over the sector of `s00a` in that table.
+- On the dock: the two guards at `0x80168A60` and `0x80169FA0` (x, y, z at +0, where they look at +10, 4096 a turn, 0 = +z);
+  `0x800B75AC` is not zero during an alert. The life word stays at 256 on the Game Over screen.
 
 ## Commands
 
