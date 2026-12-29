@@ -82,6 +82,9 @@ is not tested. [NOTES.md](NOTES.md) says what was checked and how. HD textures a
 Tell us how far you get: [open an issue](https://github.com/BenGlut/MetalGearSolidRecomp/issues) with your system and the
 place in the game.
 
+On a Windows 11 PC (Core i5-6500, Intel HD Graphics 530) a script built the 0.1.0 kit in 28 minutes and played from New Game to the first
+steps of the dock: Codec, pause, Snake runs, crouches and crawls (speed and sound were not measured there).
+
 ## Play in four steps
 
 ### 1. Download the game for your system
@@ -90,7 +93,7 @@ place in the game.
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| Set up and played by a script (Apple Silicon) | Not played yet | Not played yet |
+| Set up and played by a script (Apple Silicon) | First minutes played by a script (Windows 11, 0.1.0) | Not played yet |
 
 All three are on the **[latest release page](https://github.com/BenGlut/MetalGearSolidRecomp/releases/latest)**. Unzip yours
 into a folder of its own, for example `Documents/Metal Gear Solid`.
