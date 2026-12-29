@@ -14,8 +14,9 @@ for i in range(420):                                    # 420 x 30 vblanks: the 
     u0, last, f, t = u, s, f1, t1
     opening += s == 'd00a'
     if s == 'd00a' and opening == 8:                    # 5 s into the opening, inside its slow part
-        n = frame()                                        # the drawing commands of a few pictures, for gp0.py
+        r = call('gpu_ring_stats'); say('RING', r); n = r['newest_frame']   # the drawing commands of a few pictures, for gp0.py
         json.dump([call('gpu_frame_dump', frame=n - k, count=20000) for k in range(8, 0, -1)], open(f'{W}/logs/gp0.json', 'w'))
+        if os.environ.get('DUMP_ONLY'): break
         u0, f, t = under(), frame(), time.time()
 say('LOADGAP total', under())
 report()
