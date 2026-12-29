@@ -166,8 +166,8 @@ unzip -o "$HOME/Downloads/MetalGearSolidRecomp-0.2.0-macos-arm64.zip" -d "$HOME/
 ## HD textures
 
 In the launcher open **Mods** and turn on **HD Textures (from your disc)**. Choose OpenGL and an internal resolution of 4x
-or more. At the next start the pictures are made from your own disc, once: about ten minutes and 1.2 GB on a Mac with a recent
-chip. Off, the game shows the disc's own textures.
+or more. At the next start the pictures are made from your own disc, once: 6 to 8 minutes on a Mac mini with an M6 chip,
+1.2 GB. Off, the game shows the disc's own textures.
 A save state made with them off (or with 0.1.0) keeps the disc's pictures until the game loads its next area.
 
 - **In HD:** the sets, the people, the objects, the menus, the Briefing mode and the portraits of the Codec.
