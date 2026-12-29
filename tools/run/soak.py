@@ -65,4 +65,5 @@ while time.time() - start < MINUTES * 60:
         f0, t0, g0 = f1, t1, g1
 say('stages seen', sorted(stages), 'continues', deaths)
 report()
+say('HD', call('hd_textures'))          # with a texture pack: what it replaced during the run
 say('SOAK OK')
