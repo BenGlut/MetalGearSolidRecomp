@@ -131,6 +131,23 @@ What decided it: the elevator comes down on its own about 2500 frames after cont
 its door at that moment, so waiting in front of it ends in an alert. A guard who has raised the alert follows Snake into the
 elevator and shoots him there. The crossing has to start when both patrols look away, and nobody must see it.
 
+## HD textures (0.2.0, 29 December 2026)
+
+- **Where the pictures are:** PCX files (magic 0x3039 at header byte 74) inside the stages of `MGS/STAGE.DIR` (88 stages),
+  the Briefing mode's in `MGS/BRF.DAT` (143) and the Codec's portraits in `MGS/FACE.DAT` (259, faces, mouths and eyes). None in DEMO.DAT,
+  VOX.DAT or RADIO.DAT as PCX or TIM. Some textures use a colour past the count of their header: the whole palette goes to video memory.
+- **Areas sent in one piece:** the game sends some rectangles of video memory again, made of several textures (`RECTS` in
+  `tools/assets/mgs_textures.py`; found by laying a stage's textures over those of `init` and hashing the rectangle). The pack lays the
+  finished pictures side by side under the rectangle's names. One area of the capture mixes two places and stays as on the disc.
+- **Palettes:** the game changes a PCX palette before it sends it (see-through ones get the STP bit, black is made opaque): the rule is in
+  `tools/assets/mgs_hdpack.py`. The portraits' palettes are sent as they are.
+- **Check:** `tools/assets/test_names.py <disc> <dumps>` against the textures captured in a play from New Game to the heliport: 750 of 907
+  have an HD picture. The others are mostly text the game draws into memory (subtitles, credits).
+- **Draws replaced** in that play (pack of the disc's textures, before the portraits): dock 95 %, elevator's shaft 99 %, flooded part 86 %,
+  heliport and Codec 72 %. `tools/run/hd_state.sh`, then `IR=4x tools/run/dock_proof.py`.
+- **Dithering:** the three modes compared at 4x with the pack at the dock's door: `on` draws a checkerboard of 4-pixel dots over the
+  textures; `off` and `fine` are clean. Chosen: `off` (`game.toml`).
+
 ## Addresses (American disc 1 program, read in the running game)
 
 - `0x800B7500`: name of the current stage (8 bytes). `0x800B7528`: life (256 full; writing 0 does not kill, the bar stays empty).

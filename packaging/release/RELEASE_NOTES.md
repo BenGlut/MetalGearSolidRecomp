@@ -1,15 +1,16 @@
 Metal Gear Solid for the PlayStation (USA (NTSC), SLUS-00594), running as a native program.
 
-First public version:
+New in 0.2.0:
 
-- Disc 1 of the American version, first pressing (not "Rev 1"), set up from your own disc image (.cue and .bin): no game data
-  is included.
-- No BIOS file to find: the free OpenBIOS is built in.
-- The console's own speed, about 30 new pictures a second.
+- DualPass HD textures, made on your computer from your own disc: the sets, the people, the menus and the portraits of the Codec.
+  Off until you turn them on in the launcher's Mods page (OpenGL, 4x or more).
+- The console's dithering pattern is off: at a high resolution it covered the textures with a checkerboard.
+- A new kit unzipped over an older folder now asks for Generate & rebuild; your saves and mods stay.
 
-Not yet: it stops at the end of disc 1 (no disc change), other pressings and regions, HD textures (planned for 0.2.0).
+Not yet: the game stops at the end of disc 1 (no disc change); other pressings and regions. The text the game writes on the screen
+(subtitles, credits) and the films stay as on the disc.
 
-Tested by a script on macOS (Apple Silicon): set-up from the kit, the dock from New Game to the heliport (on Easy), the Codec,
-a 20-minute run without a sound gap, saving and loading. Windows and Linux: nobody has played them yet.
+Tested by a script on macOS (Apple Silicon): the dock from New Game to the heliport (on Easy) with the HD textures. Windows and
+Linux: nobody has played them yet.
 
 Not tested: a real controller, a person playing.

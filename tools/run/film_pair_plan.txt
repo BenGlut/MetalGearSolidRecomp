@@ -1,0 +1,1 @@
+wait:60 right:60 wait:30 left:90 wait:30 up:60 wait:30 cross:6 wait:34 up:240 up:240 wait:20 cross:6 wait:54

@@ -24,15 +24,19 @@ def look(name):
     """The picture of the next frame, in logs/dock/<name>.png."""
     p = f'{R}/{name}.png'
     if os.path.exists(p): os.remove(p)
-    picture(p); step(2); end = time.time() + 5
+    if os.environ.get('IR'): call('screenshot_hires', path=p)          # IR=4x: the picture at the size it is drawn at
+    else: picture(p)
+    step(2); end = time.time() + 5
     while time.time() < end and not (os.path.exists(p) and open(p, 'rb').read()[-8:-4] == b'IEND'): time.sleep(0.02)
     return p
 def to_dock(level_up=1):
     """Logos and film skipped, New Game on EASY, the opening run through: returns when the pad moves Snake, paused."""
     call('pause'); call('turbo', enabled=1)
     for n, k in ((1200, ''), (6, 'START'), (200, ''), (6, 'START'), (300, ''), (6, 'START'), (250, '')): step(n, k)
+    say('start and title', hd('start and title'))
     for _ in range(level_up): step(6, 'UP'); step(20)
-    say('at the level choice'); look('level'); step(6, 'CIRCLE'); step(300); step(1500); step(7200); step(2400)
+    say('at the level choice', hd('menus')); look('level'); step(6, 'CIRCLE'); step(300); step(1500); step(7200); step(2400)
+    say('after the opening', hd('opening and first Codec call'))
     for i in range(40):
         if stage() == 's00a':
             a = player(); step(40); b = player(); step(20, 'UP'); step(20, 'LEFT'); step(20)
@@ -71,3 +75,11 @@ def under():
         if player()[2] < -4700: break
     if player()[2] > -4000: fail(f'the crawl stops at {player()}')
     step(12); step(6, 'CROSS'); step(40)
+HD = {}; _hd = [0, 0]                                          # stage -> [replaced draws, textured draws]
+def hd(where):
+    """What the texture pack replaced since the last call, counted for this stage; '' without a pack."""
+    r = call('hd_textures'); a, q = r.get('applied_draws', 0), r.get('draw_queries', 0)
+    d = (a - _hd[0], q - _hd[1]); _hd[:] = [a, q]
+    if d[1] <= 0: return ''
+    t = HD.setdefault(where, [0, 0]); t[0] += d[0]; t[1] += d[1]
+    return f'| hd {d[0]}/{d[1]}'

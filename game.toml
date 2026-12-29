@@ -40,6 +40,9 @@ memcard_dir = "saves"
 overlay_cache = true
 
 [video]
+# The console's dithering draws its 4x4 pattern on the console's own grid: at 4x every dot is 4 dots wide and hides the textures. Off shows no
+# pattern; the colours are kept at 8 bits.
+dithering = "off"
 renderer = "opengl"
 aspect_ratio = "4:3"
 

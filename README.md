@@ -52,6 +52,7 @@
 - [What it looks like](#what-it-looks-like)
 - [What works](#what-works)
 - [Play in four steps](#play-in-four-steps)
+- [HD textures](#hd-textures)
 - [Controls](#controls)
 - [Troubleshooting](#troubleshooting)
 - For developers: [build from source](#build-from-source), [framework](#framework), [repository layout](#repository-layout)
@@ -78,7 +79,7 @@
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller
-is not tested. [NOTES.md](NOTES.md) says what was checked and how. HD textures are planned for version 0.2.0.
+is not tested. [NOTES.md](NOTES.md) says what was checked and how.
 Tell us how far you get: [open an issue](https://github.com/BenGlut/MetalGearSolidRecomp/issues) with your system and the
 place in the game.
 
@@ -139,12 +140,25 @@ Your saves are the memory card files in the folder you unzipped: in **`saves`**,
 settings in the setup window. Keep a copy of them before you change version. Nothing else is recorded unless you turn it on in the
 launcher's **Mods** page.
 
+**To update:** close the game, unzip the new kit over the same folder and replace the files, then open **`Metal_Gear_Solid`**: the
+window names the version it found. Click **Generate & rebuild** again; it compiles the whole game again (some minutes). Your memory
+cards, save states, settings and HD textures stay. If you moved or renamed the folder after installing it, unzip into a new one.
+
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
 > on the folder you unzipped (adjust the path), then open the game again:
 > ```bash
 > xattr -dr com.apple.quarantine "$HOME/Documents/Metal Gear Solid"
 > ```
+
+## HD textures
+
+In the launcher open **Mods** and turn on **DualPass HD textures (from your disc)**. Choose OpenGL and an internal resolution of 4x
+or more. At the next start the pictures are made from your own disc, once: a few minutes and about 1 GB on a Mac with a recent
+chip. Off, the game shows the disc's own textures.
+
+- **In HD:** the sets, the people, the objects, the menus, the Briefing mode and the portraits of the Codec.
+- **As on the disc:** the text the game writes on the screen (subtitles, credits) and the films.
 
 ## Controls
 
