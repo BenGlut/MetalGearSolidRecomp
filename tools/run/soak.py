@@ -38,6 +38,14 @@ def stuck():
     return True
 new_game()
 draws(); most = 0
+def state(op):
+    r = call('savestate', slot=5, op=op); frames(2)
+    while call('savestate_status').get('pending'): frames(1)
+    if not r.get('ok'): fail(f'save state {op}')
+# HOLD=<seconds>: the game is put back where Snake was given to the pad every so often, and no Codec or pause is opened, so that every minute
+# is play (rule C98: a random walk alone drowns him and then spends minutes in Game Over, the title menu and the Codec)
+hold = float(os.environ.get('HOLD') or 0); held = time.time(); reloads = 0
+if hold: state('save')
 pid = subprocess.run(['lsof', '-nP', f'-iTCP:{os.environ.get("PORT") or 4475}', '-sTCP:LISTEN', '-t'], capture_output=True, text=True).stdout.split()[0]
 start = time.time(); minute = 0; f0, t0 = frame(), time.time(); g0 = gaps(); still, before, under, gaps_at, stages, deaths = 0, None, g0[0], [], set(), 0
 open(f'{W}/logs/soak.jsonl', 'w').close()
@@ -46,6 +54,8 @@ while time.time() - start < MINUTES * 60:
     d = draws(); most = max(most, d)
     if u != under: gaps_at.append([time.strftime('%Y-%m-%d %H:%M:%S'), u - under, d]); say('GAP', gaps_at[-1]); under = u
     stages.add(stage())
+    if hold and time.time() - held >= hold:
+        state('load'); held = time.time(); reloads += 1; say('RELOAD', time.strftime('%Y-%m-%d %H:%M:%S'))
     if u16(LIFE) == 0 or u16(LIFE) > 256:                        # Game Over: CIRCLE or START continues
         deaths += 1; do('wait:400 start:6 wait:200 circle:6 wait:600')
     r = rng.random()
@@ -55,6 +65,7 @@ while time.time() - start < MINUTES * 60:
     elif r < 0.78: do('cross:6 wait:40 up:60 cross:6 wait:30')   # down, crawl, up again
     elif r < 0.86: do('circle:6 wait:10 circle:6 wait:10 circle:6 wait:30')
     elif r < 0.92: do('triangle:90 wait:20')
+    elif hold: do(f'{rng.choice(["up", "left", "right"])}:40 wait:10')
     elif r < 0.96: do('select:6 wait:240 select:6 wait:200')     # the Codec and back
     else:                                                        # pause
         do('start:6 wait:120 start:6 wait:60')
