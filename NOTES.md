@@ -159,8 +159,11 @@ Release tests of 0.2.0 (29 December, kit of commit `0811e22`, engine `kit-common
   still there and read. A state saved without HD loads without HD until the game loads its next area.
 - HD turned on in the launcher of that folder: pack made in 351 s; from New Game, 125262 of 125270 textured draws of the dock
   replaced.
-- 20 minutes with HD on a Mac mini M4 with nothing else running (`sound_soak.sh`): 60.0 VBlanks a second in every minute, 20 to 30
-  new pictures a second, 0 unknown code, 1 sound gap (minute 9, as the game loaded: no picture for 4 s), 64 hitches, the worst 650 ms.
+- 20 minutes of play with HD on a Mac mini M4 with nothing else running (`HOLD=45 sound_soak.sh`: Snake is put back on the dock
+  every 45 s): 60.0 VBlanks a second in every minute, 20 to 42 new pictures a second, 1202 s of sound, 0 gaps, 0 deaths, 0 unknown
+  code, 108 hitches, the worst 80 ms, memory 1029 to 1037 MB.
+- The same run without `HOLD` spent 9 minutes in Game Over, the menus and the Codec (not play, rule C98), with 1 sound gap as the
+  game loaded.
 - The ride up to the heliport has a blocky wall with or without HD: the game draws its own picture back over the screen there.
 
 ## Addresses (American disc 1 program, read in the running game)
