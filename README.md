@@ -77,6 +77,9 @@
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Language** | English only, like the American disc |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
+On Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts. Speed, sound and a
+graphics card were not tested there.
+
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller
 is not tested. [NOTES.md](NOTES.md) says what was checked and how. HD textures are planned for version 0.2.0.
 Tell us how far you get: [open an issue](https://github.com/BenGlut/MetalGearSolidRecomp/issues) with your system and the
@@ -93,7 +96,7 @@ steps of the dock: Codec, pause, Snake runs, crouches and crawls (speed and soun
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| Set up and played by a script (Apple Silicon) | First minutes played by a script (Windows 11, 0.1.0) | Not played yet |
+| Set up and played by a script (Apple Silicon) | First minutes played by a script (Windows 11, 0.1.0) | Starts on Ubuntu 24.04, not played yet |
 
 All three are on the **[latest release page](https://github.com/BenGlut/MetalGearSolidRecomp/releases/latest)**. Unzip yours
 into a folder of its own, for example `Documents/Metal Gear Solid`.
