@@ -2,7 +2,7 @@ Metal Gear Solid for the PlayStation (USA (NTSC), SLUS-00594), running as a nati
 
 New in 0.2.0:
 
-- DualPass HD textures, made on your computer from your own disc: the sets, the people, the menus and the portraits of the Codec.
+- DualPass HD textures, made on your computer from your own disc: the sets, the people, the menus, the Briefing mode and the portraits of the Codec.
   Off until you turn them on in the launcher's Mods page (OpenGL, 4x or more).
 - The console's dithering pattern is off: at a high resolution it covered the textures with a checkerboard.
 - A new kit unzipped over an older folder now asks for Generate & rebuild; your saves and mods stay.

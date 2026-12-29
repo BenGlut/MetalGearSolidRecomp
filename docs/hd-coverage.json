@@ -1,0 +1,25 @@
+{
+ "version": "0.2.0",
+ "where": "program built from these sources on macOS (engine kit-common-next-4), OpenGL at 4x, the pack of tools/assets/mgs_hdpack.py, played by a script from New Game to the heliport, and the Briefing mode",
+ "counter": "applied_draws",
+ "scenes": {
+  "title screen alone": [6972, 7008],
+  "start, title and level choice": [10026, 23040],
+  "level choice": [312, 1638],
+  "opening and first Codec call": [4235702, 4519384],
+  "dock (s00a)": [2298888, 2298994],
+  "elevator shaft (d00a)": [1549726, 1550168],
+  "flooded part (d01a)": [3673508, 3841236],
+  "heliport (s01a)": [4829161, 5277262],
+  "Briefing mode": [43416, 51686]
+ },
+ "files": {"looked_at": 11, "with_pictures": 4, "read_by_the_tool": 3},
+ "left_out": [
+  "text that the game writes into video memory itself (level choice, subtitles, credits): no picture of it on the disc; of the 142 textures captured in the play that are not on the disc, 119 share the palette of the subtitles",
+  "Briefing mode: its screen shows a time code, camera data and captions, which are text; its draws that stay original were not checked one by one",
+  "the noise of the Codec screen: made by the game while it runs",
+  "one area of video memory that holds pieces of two places at once and cannot be rebuilt from the disc",
+  "MGS/ZMOVIE.STR: films, not textures"
+ ],
+ "passes": {"both": 14532, "first_only": 0, "original": 0, "why": ""}
+}

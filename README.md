@@ -63,9 +63,9 @@
 | | | |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/title.jpg" alt="Choosing the level of difficulty"> | <img src="docs/screenshots/dock.jpg" alt="Snake on the dock"> | <img src="docs/screenshots/codec.jpg" alt="A Codec call with Mei Ling"> |
-| <img src="docs/screenshots/sneak.jpg" alt="A guard at the heliport, his field of vision on the radar"> | <img src="docs/screenshots/heliport.jpg" alt="Snake at the heliport, after loading the save"> | <img src="docs/screenshots/save.jpg" alt="Mei Ling asks whether to save"> |
+| <img src="docs/screenshots/sneak.jpg" alt="A guard at the heliport, his field of vision on the radar"> | <img src="docs/screenshots/heliport.jpg" alt="Looking over the heliport through the scope"> | <img src="docs/screenshots/save.jpg" alt="Mei Ling asks whether to save"> |
 
-<p align="center"><sub>Pictures from this port.</sub></p>
+<p align="center"><sub>Pictures from this port; the dock, the Codec and the heliport with the HD textures on.</sub></p>
 
 ## What works
 
@@ -143,6 +143,12 @@ launcher's **Mods** page.
 **To update:** close the game, unzip the new kit over the same folder and replace the files, then open **`Metal_Gear_Solid`**: the
 window names the version it found. Click **Generate & rebuild** again; it compiles the whole game again (some minutes). Your memory
 cards, save states, settings and HD textures stay. If you moved or renamed the folder after installing it, unzip into a new one.
+On a Mac, do not drag the new folder onto the old one and choose **Replace**: that deletes your saves. In Terminal instead (adjust
+both paths):
+
+```bash
+unzip -o "$HOME/Downloads/MetalGearSolidRecomp-0.2.0-macos-arm64.zip" -d "$HOME/Documents/Metal Gear Solid"
+```
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
@@ -153,8 +159,8 @@ cards, save states, settings and HD textures stay. If you moved or renamed the f
 
 ## HD textures
 
-In the launcher open **Mods** and turn on **DualPass HD textures (from your disc)**. Choose OpenGL and an internal resolution of 4x
-or more. At the next start the pictures are made from your own disc, once: a few minutes and about 1 GB on a Mac with a recent
+In the launcher open **Mods** and turn on **HD Textures (from your disc)**. Choose OpenGL and an internal resolution of 4x
+or more. At the next start the pictures are made from your own disc, once: about ten minutes and 1.2 GB on a Mac with a recent
 chip. Off, the game shows the disc's own textures.
 
 - **In HD:** the sets, the people, the objects, the menus, the Briefing mode and the portraits of the Codec.

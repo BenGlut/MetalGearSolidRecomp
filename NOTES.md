@@ -141,10 +141,15 @@ elevator and shoots him there. The crossing has to start when both patrols look 
   finished pictures side by side under the rectangle's names. One area of the capture mixes two places and stays as on the disc.
 - **Palettes:** the game changes a PCX palette before it sends it (see-through ones get the STP bit, black is made opaque): the rule is in
   `tools/assets/mgs_hdpack.py`. The portraits' palettes are sent as they are.
-- **Check:** `tools/assets/test_names.py <disc> <dumps>` against the textures captured in a play from New Game to the heliport: 750 of 907
-  have an HD picture. The others are mostly text the game draws into memory (subtitles, credits).
-- **Draws replaced** in that play (pack of the disc's textures, before the portraits): dock 95 %, elevator's shaft 99 %, flooded part 86 %,
-  heliport and Codec 72 %. `tools/run/hd_state.sh`, then `IR=4x tools/run/dock_proof.py`.
+- **Artists' marks:** a palette colour whose bytes have low bits is sent with bit 15 set (`marked` in `mgs_textures.py`). Without
+  those names the heliport stood at 74 %, the flooded part at 87 %.
+- **No black rim:** the common tool takes black for the background of 800 see-through drawings whose edge is no darker than their
+  inside, and the AI then draws a dotted rim (the dock's trusses): `mgs_hdpack.py` leaves black out.
+- **Check:** `tools/assets/test_names.py <disc> <dumps>` against the textures captured from New Game to the heliport: 791 of 933
+  have an HD picture. 119 of the others are subtitle lines that the game draws into memory.
+- **Draws replaced** (`docs/hd-coverage.json`, 29 December, `tools/run/hd_state.sh`, `IR=4x tools/run/dock_proof.py`, `hd_briefing.py`):
+  title screen 99.5 %, dock and elevator shaft 100 %, flooded part 95.6 %, heliport 91.5 %, Briefing 84 %, level choice 19 % (its
+  words are drawn by the game). Pack: 41937 names, 1.2 GB, about 8 minutes on an M6.
 - **Dithering:** the three modes compared at 4x with the pack at the dock's door: `on` draws a checkerboard of 4-pixel dots over the
   textures; `off` and `fine` are clean. Chosen: `off` (`game.toml`).
 

@@ -4,12 +4,20 @@ The game is stepped frame by frame (PSX_X_DEBUG_PAUSE=1), so the run plays the s
 ends up in logs/dock/proof-inputs.txt. Snake crawls under the structure, waits until the elevator has come down,
 walks to it behind the guards' backs and rides it up.
 PSX_X_DEBUG_PAUSE=1 CARDS=<new folder> tools/run/run.sh <kit folder>/build-release tools/run/dock_proof.py"""
-import sys
+import os, sys
 import json
 from dock import *
 WAIT = int(sys.argv[1]) if len(sys.argv) > 1 else 4280           # frames spent hidden before the crossing
 def alert(): return u16(0x800B75AC) != 0
-def note(name): say(name, '| stage', stage(), '| at', (player()[0], player()[2]), 'life', u16(LIFE), 'alert', alert(), hd(stage())); look(name)
+def note(name):
+    say(name, '| stage', stage(), '| at', (player()[0], player()[2]), 'life', u16(LIFE), 'alert', alert(), hd(stage())); look(name)
+    if name == os.environ.get('GP0'): stop_at(name)
+def stop_at(name):
+    """GP0=<name of a note>: the same moment without and with the pack, a save state there for gp0_at.py, then stop"""
+    for on in (False, True): call('hd_textures', replacements=on); step(2); look(f'{name}-hd{int(on)}')
+    r = call('savestate', slot=3, op='save'); step(2)
+    while call('savestate_status').get('pending'): step(1)
+    say('GP0 state saved', r.get('ok')); call('quit'); sys.exit(0)
 def dithering(name):
     """the same moment in the three dithering modes (rule C92), with a pack loaded"""
     if not HD: return
@@ -39,10 +47,6 @@ if stage() != 's01a': end(f'PROOF FAILED: stuck on {stage()}'); sys.exit(1)
 note('8-heliport')
 for i in range(8):
     step(900); note(f'8-heliport{i}')
-    if i == 4 and os.environ.get('GP0'):                        # a save state there for gp0_at.py, then stop
-        r = call('savestate', slot=3, op='save'); step(2)
-        while call('savestate_status').get('pending'): step(1)
-        say('GP0 state saved', r.get('ok')); call('quit'); sys.exit(0)
 x0 = player(); step(60, 'UP'); step(30); say('moves in the heliport', x0, player()); note('9-heliport-moved')
 say(f'PROOF PASSED: stage {stage()}')
 for i in range(40):                                              # the Codec briefing, pressed on, then the heliport
