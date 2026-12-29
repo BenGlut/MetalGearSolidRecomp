@@ -12,6 +12,11 @@ rng = random.Random(1)
 def gaps():
     a = call('audio_stats'); o = a.get('out', {}); h = next(t for t in a['taps'] if t['name'] == 'host')
     return o.get('underruns'), h['frames'], {t['name']: t['peak'] for t in a['taps']}
+def draws():
+    """Textured draws a frame since the last call (counted only with a texture pack): a list that loops shows as a huge figure."""
+    q, f = call('hd_textures').get('draw_queries', 0), frame(); d = (q - _draws[0]) // max(1, f - _draws[1]); _draws[:] = [q, f]
+    return d
+_draws = [0, 0]
 def menu_sound():
     """Ten seconds at the title menu, no button pressed: whatever is heard there is its music alone. A player's build keeps no recording, only
     counters: the share of samples that are audible, and the peaks since the start (before the volume setting)."""
@@ -32,12 +37,14 @@ def stuck():
         if player() != p: return False
     return True
 new_game()
+draws(); most = 0
 pid = subprocess.run(['lsof', '-nP', f'-iTCP:{os.environ.get("PORT") or 4475}', '-sTCP:LISTEN', '-t'], capture_output=True, text=True).stdout.split()[0]
 start = time.time(); minute = 0; f0, t0 = frame(), time.time(); g0 = gaps(); still, before, under, gaps_at, stages, deaths = 0, None, g0[0], [], set(), 0
 open(f'{W}/logs/soak.jsonl', 'w').close()
 while time.time() - start < MINUTES * 60:
     u = gaps()[0]
-    if u != under: gaps_at.append([time.strftime('%Y-%m-%d %H:%M:%S'), u - under]); say('GAP', gaps_at[-1]); under = u
+    d = draws(); most = max(most, d)
+    if u != under: gaps_at.append([time.strftime('%Y-%m-%d %H:%M:%S'), u - under, d]); say('GAP', gaps_at[-1]); under = u
     stages.add(stage())
     if u16(LIFE) == 0 or u16(LIFE) > 256:                        # Game Over: CIRCLE or START continues
         deaths += 1; do('wait:400 start:6 wait:200 circle:6 wait:600')
@@ -65,5 +72,6 @@ while time.time() - start < MINUTES * 60:
         f0, t0, g0 = f1, t1, g1
 say('stages seen', sorted(stages), 'continues', deaths)
 report()
+say('most textured draws a frame', most)
 say('HD', call('hd_textures'))          # with a texture pack: what it replaced during the run
 say('SOAK OK')
